@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسالة ليكي ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#210b20,#5b173c,#170817);
+font-family:Tahoma,Arial;
+color:white;
+overflow:hidden;
+}
+
+.container{
+text-align:center;
+width:100%;
+padding:20px;
+}
+
+h2{color:#ffd1df}
+
+.envelope{
+width:190px;
+height:125px;
+margin:40px auto;
+position:relative;
+cursor:pointer;
+}
+
+.base{
+position:absolute;
+inset:0;
+background:#d83b70;
+border-radius:10px;
+}
+
+.flap{
+position:absolute;
+inset:0;
+background:#ff9db9;
+clip-path:polygon(0 0,100% 0,50% 65%);
+z-index:2;
+transform-origin:top;
+transition:transform .7s;
+}
+
+.front{
+position:absolute;
+inset:0;
+background:#ed6b94;
+clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+z-index:3;
+}
+
+.seal{
+position:absolute;
+z-index:4;
+top:46px;
+left:78px;
+background:#a9164b;
+border-radius:50%;
+width:34px;
+height:34px;
+display:grid;
+place-items:center;
+}
+
+.heart-area{
+display:none;
+opacity:0;
+transform:scale(.2);
+}
+
+.heart{
+width:160px;
+height:160px;
+background:linear-gradient(145deg,#ff9db9,#eb3d76);
+position:relative;
+transform:rotate(-45deg);
+margin:100px auto 50px;
+border-radius:15px;
+box-shadow:0 0 50px #ff4c8588;
+}
+
+.heart:before,.heart:after{
+content:"";
+position:absolute;
+width:160px;
+height:160px;
+background:inherit;
+border-radius:50%;
+}
+
+.heart:before{
+top:-80px;
+left:0;
+}
+
+.heart:after{
+left:80px;
+top:0;
+}
+
+.message{
+position:absolute;
+top:50%;
+left:50%;
+width:220px;
+transform:translate(-50%,-50%) rotate(45deg);
+z-index:5;
+text-align:center;
+color:white;
+}
+
+.message h1{
+font-size:22px;
+line-height:1.5;
+}
+
+.message p{
+font-size:14px;
+line-height:1.9;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.open .envelope{
+display:none;
+}
+
+.open .heart-area{
+display:block;
+animation:showHeart 1.5s forwards;
+}
+
+@keyframes showHeart{
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+
+<h2 id="title">
+اضغطي على الظرف عشان تفتحي رسالتك 💌
+</h2>
+
+<div class="envelope" id="envelope">
+<div class="base"></div>
+<div class="flap"></div>
+<div class="front"></div>
+<div class="seal">♥</div>
+</div>
+
+<div class="heart-area">
+<div class="heart">
+
+<div class="message">
+<h1>الي اجمل دكتوره❤️</h1>
+
+<p>
+يارب تكون سنه جميله عليكي ومحققه كل حاجه بتتمنيها<br>
+واشوفك اسعد وحده ف الدنيا ونجاحك مسمع ف كل حته <br>
+</p>
+
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+const envelope=document.getElementById("envelope");
+const container=document.getElementById("container");
+const title=document.getElementById("title");
+
+envelope.addEventListener("click",function(){
+
+container.classList.add("open");
+
+title.innerHTML="كل سنة وانتي طيبة ❤️";
+
+});
+</script>
+
+</body>
+</html>
